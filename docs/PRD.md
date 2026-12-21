@@ -187,7 +187,7 @@ Format ID: `FR-<AREA>-<nomor>`. Prioritas MoSCoW: M (Must), S (Should), C (Could
 | NFR-04 | Integritas | Validasi dan perhitungan penting dilakukan di server; alokasi komponen memakai transaksi | Uji unit/API |
 | NFR-05 | Pemeliharaan | Kode fitur opsional berada di modulnya sendiri dan diaktifkan lewat konfigurasi, bukan `if` tersebar | Tinjauan kode |
 | NFR-06 | Pengujian | Setiap kebutuhan Must punya minimal satu tes otomatis; cakupan logika inti ≥ 60% | Laporan CI |
-| NFR-07 | Deployment | Satu basis kode; produk diganti lewat file konfigurasi; berjalan lokal dengan `docker compose up` dan ter-deploy otomatis | Uji deploy |
+| NFR-07 | Deployment | Satu basis kode; produk diganti lewat file konfigurasi; berjalan lokal dengan `npm install` lalu `npm run dev` (tanpa Docker), dan ter-deploy otomatis ke cloud | Uji deploy |
 | NFR-08 | Ketertelusuran | ID kebutuhan muncul di nama tes dan pesan commit | Tinjauan repo |
 | NFR-09 | Auditabilitas | Perubahan status komponen mencatat pelaku dan waktu | Uji API |
 

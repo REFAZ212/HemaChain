@@ -40,7 +40,7 @@ Rencana ini menjabarkan **bagaimana dan kapan** PRD dikerjakan. Daftar tugas rin
 **Fase 0: Persiapan**
 - Tujuan: semua anggota dapat bekerja paralel tanpa hambatan.
 - Keluaran: repositori publik, struktur folder, `AGENTS.md`, pipeline CI, kerangka server dan klien berjalan lokal dan di cloud, `docs/` terisi dokumen awal.
-- Kriteria selesai: tautan kerangka dapat dibuka publik; seluruh anggota dapat clone dan menjalankan `docker compose up`.
+- Kriteria selesai: tautan kerangka dapat dibuka publik; seluruh anggota dapat clone, mengisi `.env`, dan menjalankan `npm run dev`.
 
 **Fase 1: Fondasi dan inti**
 - Tujuan: mekanisme variabilitas terbukti dan kebutuhan Inti berjalan.

@@ -48,7 +48,7 @@ flowchart LR
 | Validasi | Zod | Skema konfigurasi dan request dengan tipe yang jelas |
 | Autentikasi | JWT (sesi 12 jam) + bcrypt | Sederhana, memenuhi NFR-03 |
 | Pengujian | Vitest + Supertest (API), Playwright (E2E, jika sempat) | Memenuhi NFR-06 |
-| Kontainer | Docker + docker compose | Jalan lokal satu perintah (NFR-07) |
+| Runtime lokal | Node.js + PostgreSQL terpasang langsung (tanpa Docker) | Sederhana di Windows; jalan dengan `npm run dev` (NFR-07) |
 | CI/CD | GitHub Actions | Tes dan deploy otomatis |
 | Hosting | Render atau Railway (web service + PostgreSQL terkelola) | Mudah, ada tier gratis; cek batasan sebelum dipakai |
 
@@ -60,7 +60,6 @@ flowchart LR
 .
 ├── README.md
 ├── AGENTS.md                    # aturan untuk OpenCode
-├── docker-compose.yml
 ├── configs/
 │   └── products/
 │       ├── p1-bdrs-dasar.json
@@ -276,11 +275,11 @@ flowchart LR
     end
 ```
 
-- Satu image Docker dibangun dari satu Dockerfile. Perbedaan produk hanya pada variabel `PRODUCT_CONFIG` dan `DATABASE_URL`.
+- Tanpa Docker: platform hosting membangun langsung dari repositori GitHub (runtime Node.js). Satu basis kode dipakai semua produk; perbedaan hanya pada variabel `PRODUCT_CONFIG` dan `DATABASE_URL` di tiap service.
 - Setiap produk punya basis data sendiri dan URL publik sendiri.
 - Server menyajikan bundel frontend yang sudah di-build, sehingga satu service melayani web dan API (tanpa CORS).
 - Migrasi Prisma dan seed data contoh berjalan saat start (`prisma migrate deploy`).
-- Lokal: `docker compose up` menjalankan server dan PostgreSQL; pindah produk dengan mengganti `PRODUCT_CONFIG`.
+- Lokal: PostgreSQL dipasang langsung di komputer; `npm run dev` menjalankan server dan klien. Pindah produk dengan skrip `npm run dev:p1`, `dev:p2`, `dev:p3` atau dengan mengganti `PRODUCT_CONFIG` di `.env`.
 
 ## 10. Strategi pengujian
 

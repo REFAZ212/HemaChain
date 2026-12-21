@@ -21,7 +21,8 @@ Pemilik adalah usulan awal dan dapat disesuaikan. Setiap commit sebaiknya memuat
 - [ ] **M** (AG) Salin `PRD.md`, `ARCHITECTURE.md`, `TODO.md`, `DEVELOPMENT_PLAN.md` ke `docs/`
 - [ ] **M** (AG) Buat `AGENTS.md` untuk OpenCode (aturan modul, ID kebutuhan, larangan menyalin kode per produk)
 - [ ] **M** (AG) Inisialisasi backend (Express + TS + Prisma) dan frontend (React + Vite + Tailwind)
-- [ ] **M** (AG) `docker-compose.yml` dan Dockerfile
+- [ ] **M** (semua) Pasang PostgreSQL lokal; buat basis data `hemachain_dev` dan `hemachain_test`; salin `.env.example` menjadi `.env`
+- [ ] **M** (AG) Skrip npm baku (`dev`, `dev:p1..p3`, `build`, `start:prod`, `db:migrate`, `db:seed`)
 - [ ] **M** (AG) Pipeline GitHub Actions: lint + tes
 - [ ] **M** (AG) **Deploy kerangka kosong ke cloud** (membuktikan jalur deploy sejak awal)
 - [ ] **S** (semua) Konvensi: format commit, penamaan branch, template PR/issue
@@ -172,7 +173,7 @@ Pemilik adalah usulan awal dan dapat disesuaikan. Setiap commit sebaiknya memuat
 ### Verifikasi akhir (7 Jan)
 - [ ] **M** Buka semua link live dari perangkat lain dan coba akun demo
 - [ ] **M** Pastikan layanan cloud tidak tertidur/kedaluwarsa dan akan tetap aktif sampai penilaian
-- [ ] **M** Coba clone bersih dan jalankan `docker compose up` dengan tiap konfigurasi
+- [ ] **M** Coba clone bersih, isi `.env`, lalu jalankan `npm run dev:p1`, `dev:p2`, `dev:p3` (dan P3 bila ada)
 - [ ] **M** Bekukan kode (code freeze)
 
 ### Pengumpulan
