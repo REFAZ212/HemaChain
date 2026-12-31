@@ -358,17 +358,17 @@ Ubah lewat PR dengan label `tech-standards`, jelaskan alasannya, dan minta perse
 
 | Komponen | Versi terpasang | Tanggal dicek |
 |---|---|---|
-| Node.js | | |
-| npm | | |
-| PostgreSQL (lokal/cloud) | | |
-| TypeScript | | |
-| Express | | |
-| Prisma | | |
-| Zod | | |
-| React | | |
-| Vite | | |
-| Tailwind CSS | | |
-| Vitest | | |
+| Node.js | 24.4.0 | 2026-12-31 |
+| npm | 11.7.0 | 2026-12-31 |
+| PostgreSQL (lokal/cloud) | 17 lokal terdeteksi (binary belum tersedia di PATH; target cloud 16+) | 2026-12-31 |
+| TypeScript | 5.9.3 | 2026-12-31 |
+| Express | 5.3.0 | 2026-12-31 |
+| Prisma | 6.19.3 | 2026-12-31 |
+| Zod | 3.25.76 | 2026-12-31 |
+| React | 19.3.1 | 2026-12-31 |
+| Vite | 7.3.8 | 2026-12-31 |
+| Tailwind CSS | 4.3.5 | 2026-12-31 |
+| Vitest | 3.2.7 | 2026-12-31 |
 
 ## Lampiran A: berkas konfigurasi dasar
 

@@ -1,0 +1,46 @@
+{
+  "name": "hemachain",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:p1": "cross-env PRODUCT_CONFIG=configs/products/p1-bdrs-dasar.json node scripts/dev.mjs",
+    "dev:p2": "cross-env PRODUCT_CONFIG=configs/products/p2-utd-menengah.json node scripts/dev.mjs",
+    "dev:p3": "cross-env PRODUCT_CONFIG=configs/products/p3-utd-lengkap.json node scripts/dev.mjs",
+    "build": "npm run build -w client && npm run build -w server",
+    "start": "npm run start -w server",
+    "start:prod": "node scripts/start-prod.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w client",
+    "test": "npm run test -w server && npm run test -w client",
+    "db:generate": "prisma generate --schema server/prisma/schema.prisma",
+    "db:migrate": "prisma migrate deploy --schema server/prisma/schema.prisma",
+    "db:migrate:dev": "prisma migrate dev --schema server/prisma/schema.prisma",
+    "db:seed": "npm run db:seed -w server"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "24.10.1",
+    "@vitejs/plugin-react": "5.1.1",
+    "cross-env": "10.1.0",
+    "eslint": "9.39.5",
+    "eslint-config-prettier": "10.2.0",
+    "globals": "17.15.1",
+    "prettier": "3.7.4",
+    "prisma": "6.19.3",
+    "rimraf": "6.1.2",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.79.0"
+  }
+}

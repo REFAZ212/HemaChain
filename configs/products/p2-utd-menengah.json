@@ -1,0 +1,20 @@
+{
+  "product": "HemaChain UTD Menengah",
+  "facilityType": "UTD",
+  "features": {
+    "componentTypes": ["PRBC", "FFP"],
+    "allocation": "FEFO",
+    "donorManagement": true,
+    "labTesting": true,
+    "fractionation": true,
+    "temperatureMonitoring": true,
+    "excursionAlert": false,
+    "delivery": false,
+    "expiryAlert": true,
+    "csvExport": false
+  },
+  "rules": {
+    "expiryWarningDays": 7,
+    "minDonationIntervalDays": 60
+  }
+}

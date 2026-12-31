@@ -1,0 +1,20 @@
+{
+  "product": "HemaChain BDRS Dasar",
+  "facilityType": "BDRS",
+  "features": {
+    "componentTypes": ["PRBC"],
+    "allocation": "MANUAL",
+    "donorManagement": false,
+    "labTesting": false,
+    "fractionation": false,
+    "temperatureMonitoring": true,
+    "excursionAlert": false,
+    "delivery": false,
+    "expiryAlert": false,
+    "csvExport": false
+  },
+  "rules": {
+    "expiryWarningDays": 7,
+    "minDonationIntervalDays": 60
+  }
+}

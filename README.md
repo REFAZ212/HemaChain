@@ -119,7 +119,7 @@ npm run db:seed
 npm run dev
 ```
 
-Aplikasi dapat dibuka di `http://localhost:3000` (atau port yang diatur di `.env`).
+Aplikasi dapat dibuka di `http://localhost:5173` (Vite dev server dengan proxy `/api` ke server). Setelah `npm run build`, server juga menyajikan hasil build klien di `http://localhost:3000` (atau port yang diatur di `.env`).
 
 ### Variabel lingkungan
 
@@ -210,7 +210,7 @@ Rincian dan alasan pemilihan ada di [`docs/arsitektur/`](docs/arsitektur/).
 | [`docs/SRS.pdf`](docs/SRS.pdf) | Spesifikasi kebutuhan perangkat lunak (SRS) lengkap, sesuai template |
 | [`docs/PRD.md`](docs/PRD.md) | Product Requirements Document |
 | [`docs/arsitektur/ARCHITECTURE.md`](docs/arsitektur/ARCHITECTURE.md) | Arsitektur komponen, deployment, dan mekanisme variabilitas |
-| [`docs/arsitektur/TECH_STANDARDS.md`](docs/arsitektur/TECH_STANDARDS.md) | Ketentuan penggunaan teknologi dan konvensi kode |
+| [`TECH_STANDARDS.md`](TECH_STANDARDS.md) | Ketentuan penggunaan teknologi dan konvensi kode |
 | [`docs/planning/DEVELOPMENT_PLAN.md`](docs/planning/DEVELOPMENT_PLAN.md) | Rencana iterasi dan pembagian tugas |
 | [`docs/planning/TODO.md`](docs/planning/TODO.md) | Daftar tugas dan progres |
 | [`docs/api/`](docs/api/) | Dokumentasi API |
@@ -224,23 +224,29 @@ Perbarui tabel ini seiring progres. Isi kolom status dengan: **Selesai**, **Seba
 
 | Fitur | ID kebutuhan | Status |
 |---|---|---|
-| Pengguna dan akses | FR-USR-01 s.d. 03 | Belum dikerjakan |
-| Konfigurasi produk | FR-CFG-01 s.d. 03 | Belum dikerjakan |
-| Stok komponen darah | FR-STK-01 s.d. 04 | Belum dikerjakan |
-| Permintaan rumah sakit | FR-REQ-01 s.d. 03 | Belum dikerjakan |
-| Laporan stok | FR-RPT-01 | Belum dikerjakan |
-| Jenis komponen (OR) | FR-CMP-01 | Belum dikerjakan |
-| Alokasi manual/FEFO (XOR) | FR-ALC-01, 02 | Belum dikerjakan |
-| Pemantauan suhu | FR-TMP-01 s.d. 03 | Belum dikerjakan |
-| Peringatan excursion | FR-EXC-01 | Belum dikerjakan |
-| Peringatan kedaluwarsa | FR-EXP-01, 02 | Belum dikerjakan |
-| Manajemen donor | FR-DON-01 s.d. 03 | Belum dikerjakan |
-| Pengujian laboratorium | FR-LAB-01, 02 | Belum dikerjakan |
-| Fraksionasi komponen | FR-FRK-01 | Belum dikerjakan |
-| Pengiriman ke RS | FR-DST-01, 02 | Belum dikerjakan |
-| Ekspor CSV | FR-CSV-01 | Belum dikerjakan |
+| Pengguna dan akses | FR-USR-01 s.d. 03 | Selesai |
+| Konfigurasi produk | FR-CFG-01 s.d. 03 | Selesai |
+| Stok komponen darah | FR-STK-01 s.d. 04 | Selesai |
+| Permintaan rumah sakit | FR-REQ-01 s.d. 03 | Selesai |
+| Laporan stok | FR-RPT-01 | Selesai |
+| Jenis komponen (OR) | FR-CMP-01 | Selesai |
+| Alokasi manual/FEFO (XOR) | FR-ALC-01, 02 | Selesai |
+| Pemantauan suhu | FR-TMP-01 s.d. 03 | Selesai |
+| Peringatan excursion | FR-EXC-01 | Selesai |
+| Peringatan kedaluwarsa | FR-EXP-01, 02 | Selesai |
+| Manajemen donor | FR-DON-01 s.d. 03 | Selesai |
+| Pengujian laboratorium | FR-LAB-01, 02 | Selesai |
+| Fraksionasi komponen | FR-FRK-01 | Selesai |
+| Pengiriman ke RS | FR-DST-01, 02 | Selesai |
+| Ekspor CSV | FR-CSV-01 | Selesai |
 
 Kebutuhan yang tidak sempat dikerjakan juga ditandai di `docs/SRS.pdf`.
+
+Modul stok, permintaan, alokasi, dan laporan sudah memiliki API di `server/src/modules/` serta halaman di klien (`/stok`, `/permintaan`, `/alokasi`, `/laporan`). Tes integrasi basis data untuk modul-modul ini ada di `server/src/modules/stock/agnia-flow.test.ts` dan hanya berjalan bila `RUN_DB_TESTS=true` serta `DATABASE_URL` tersedia; di lingkungan pengembangan tanpa PostgreSQL tes tersebut dilewati.
+
+Modul cold chain (`temperature`, `expiry`, `excursion`, `delivery`) tersedia di `server/src/modules/` dan halaman klien di `/fitur/temperatureMonitoring`, `/fitur/excursionAlert`, `/fitur/expiryAlert`, dan `/fitur/delivery` sesuai konfigurasi fitur dan peran. Tes aturan/unit berjalan tanpa basis data, sedangkan tes integrasi alur lengkap ada di `server/src/modules/temperature/rendi-flow.test.ts` dan mengikuti syarat `RUN_DB_TESTS=true` serta `DATABASE_URL`. Rentang suhu bawaan (PRBC 2–6°C, TC 20–24°C, FFP -25 s.d. -18°C) masih perlu diverifikasi terhadap pedoman resmi.
+
+Modul alur donor sampai fraksionasi (`donors`, `lab`, `fractionation`, `csv-export`) tersedia di `server/src/modules/` dengan halaman klien di `/fitur/donorManagement`, `/fitur/labTesting`, `/fitur/fractionation`, dan `/fitur/csvExport`. Endpoint mengikuti peran `DONOR_OFFICER`, `LAB_OFFICER`, dan `STOCK_OFFICER`; fitur yang nonaktif pada konfigurasi produk tidak terpasang sehingga API menjawab 404 dan menu tidak tampil. Tes aturan/unit berjalan tanpa basis data, sedangkan tes integrasi alur lengkap ada di `server/src/modules/donors/abduh-flow.test.ts` dan mengikuti syarat `RUN_DB_TESTS=true` serta `DATABASE_URL`. Masa simpan komponen (PRBC 35 hari, TC 5 hari, FFP 365 hari) dan volume bawaan (PRBC 250 mL, TC 50 mL, FFP 200 mL) masih berupa asumsi terpusat yang perlu diverifikasi terhadap pedoman resmi.
 
 ---
 

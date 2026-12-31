@@ -1,6 +1,6 @@
 # TODO HemaChain
 
-Pembaruan terakhir: 21 Desember 2026 · Batas pengumpulan: **8 Januari 2027, 23.59 WIB**
+Pembaruan terakhir: 31 Desember 2026 · Batas pengumpulan: **8 Januari 2027, 23.59 WIB**
 
 Legenda: `[ ]` belum · `[x]` selesai · **M** Must · **S** Should · **C** Could
 Pemilik adalah usulan awal dan dapat disesuaikan. Setiap commit sebaiknya memuat ID kebutuhan, mis. `feat(FR-STK-01): catat komponen masuk`.
@@ -17,12 +17,12 @@ Pemilik adalah usulan awal dan dapat disesuaikan. Setiap commit sebaiknya memuat
 
 ### Repositori dan proyek
 - [ ] **M** (AG) Buat repositori GitHub publik dan undang anggota serta dosen
-- [ ] **M** (AG) Susun struktur folder (`server/`, `client/`, `configs/`, `docs/`)
-- [ ] **M** (AG) Salin `PRD.md`, `ARCHITECTURE.md`, `TODO.md`, `DEVELOPMENT_PLAN.md` ke `docs/`
-- [ ] **M** (AG) Buat `AGENTS.md` untuk OpenCode (aturan modul, ID kebutuhan, larangan menyalin kode per produk)
-- [ ] **M** (AG) Inisialisasi backend (Express + TS + Prisma) dan frontend (React + Vite + Tailwind)
+- [x] **M** (AG) Susun struktur folder (`server/`, `client/`, `configs/`, `docs/`)
+- [x] **M** (AG) Salin `PRD.md`, `ARCHITECTURE.md`, `TODO.md`, `DEVELOPMENT_PLAN.md` ke `docs/`
+- [x] **M** (AG) Buat `AGENTS.md` untuk OpenCode (aturan modul, ID kebutuhan, larangan menyalin kode per produk)
+- [x] **M** (AG) Inisialisasi backend (Express + TS + Prisma) dan frontend (React + Vite + Tailwind)
 - [ ] **M** (semua) Pasang PostgreSQL lokal; buat basis data `hemachain_dev` dan `hemachain_test`; salin `.env.example` menjadi `.env`
-- [ ] **M** (AG) Skrip npm baku (`dev`, `dev:p1..p3`, `build`, `start:prod`, `db:migrate`, `db:seed`)
+- [x] **M** (AG) Skrip npm baku (`dev`, `dev:p1..p3`, `build`, `start:prod`, `db:migrate`, `db:seed`)
 - [ ] **M** (AG) Pipeline GitHub Actions: lint + tes
 - [ ] **M** (AG) **Deploy kerangka kosong ke cloud** (membuktikan jalur deploy sejak awal)
 - [ ] **S** (semua) Konvensi: format commit, penamaan branch, template PR/issue
@@ -41,34 +41,34 @@ Pemilik adalah usulan awal dan dapat disesuaikan. Setiap commit sebaiknya memuat
 ## Fase 1: Fondasi dan inti (24–27 Des)
 
 ### Konfigurasi dan variabilitas (AG)
-- [ ] **M** Skema konfigurasi (Zod) dan loader `PRODUCT_CONFIG`: FR-CFG-01
-- [ ] **M** Validator model fitur (grup OR/XOR, C1–C5) dengan pesan error jelas: FR-CFG-01
-- [ ] **M** Registry modul dan penyaringan route (404 untuk fitur nonaktif): FR-CFG-02
-- [ ] **M** `GET /api/config`: FR-CFG-03
-- [ ] **M** Tiga file konfigurasi: `p1`, `p2`, `p3`
-- [ ] **M** Tes validator (konfigurasi valid dan tidak valid): FR-CFG-01
+- [x] **M** Skema konfigurasi (Zod) dan loader `PRODUCT_CONFIG`: FR-CFG-01
+- [x] **M** Validator model fitur (grup OR/XOR, C1-C5) dengan pesan error jelas: FR-CFG-01
+- [x] **M** Registry modul dan penyaringan route (404 untuk fitur nonaktif): FR-CFG-02
+- [x] **M** `GET /api/config`: FR-CFG-03
+- [x] **M** Tiga file konfigurasi: `p1`, `p2`, `p3`
+- [x] **M** Tes validator (konfigurasi valid dan tidak valid): FR-CFG-01
 
 ### Pengguna dan akses (AG)
-- [ ] **M** Login, hash kata sandi, JWT: FR-USR-01, NFR-03
-- [ ] **M** Kelola akun dan peran (ADMIN): FR-USR-02
-- [ ] **M** Middleware RBAC: FR-USR-03
-- [ ] **M** Seed akun demo per peran
+- [x] **M** Login, hash kata sandi, JWT: FR-USR-01, NFR-03
+- [x] **M** Kelola akun dan peran (ADMIN): FR-USR-02
+- [x] **M** Middleware RBAC: FR-USR-03
+- [x] **M** Seed akun demo per peran
 
 ### Stok dan permintaan (AA)
-- [ ] **M** Skema Prisma inti: Facility, User, Hospital, BloodComponent, StatusLog, BloodRequest
-- [ ] **M** Catat komponen masuk: FR-STK-01
-- [ ] **M** Status komponen + riwayat (siapa, kapan): FR-STK-02, NFR-09
-- [ ] **M** Daftar dan filter stok: FR-STK-03
-- [ ] **S** Buang komponen dengan alasan: FR-STK-04
-- [ ] **M** Buat permintaan RS: FR-REQ-01
-- [ ] **M** Penuhi permintaan (pencocokan jenis, golongan, rhesus): FR-REQ-02
-- [ ] **M** Status permintaan: FR-REQ-03
-- [ ] **M** Laporan stok ringkas: FR-RPT-01
+- [x] **M** Skema Prisma inti: Facility, User, Hospital, BloodComponent, StatusLog, BloodRequest
+- [x] **M** Catat komponen masuk: FR-STK-01
+- [x] **M** Status komponen + riwayat (siapa, kapan): FR-STK-02, NFR-09
+- [x] **M** Daftar dan filter stok: FR-STK-03
+- [x] **S** Buang komponen dengan alasan: FR-STK-04
+- [x] **M** Buat permintaan RS: FR-REQ-01
+- [x] **M** Penuhi permintaan (pencocokan jenis, golongan, rhesus): FR-REQ-02
+- [x] **M** Status permintaan: FR-REQ-03
+- [x] **M** Laporan stok ringkas: FR-RPT-01
 
 ### Frontend dasar (AA, AG)
-- [ ] **M** Layout, login, navigasi yang mengikuti `/api/config`
-- [ ] **M** Layar stok, layar permintaan, layar laporan
-- [ ] **M** Layar kelola pengguna
+- [x] **M** Layout, login, navigasi yang mengikuti `/api/config`
+- [x] **M** Layar stok, layar permintaan, layar laporan
+- [x] **M** Layar kelola pengguna
 - [ ] **S** Tampilan responsif 360 px: NFR-02
 
 **Gerbang Fase 1:** produk inti berjalan lokal dan sudah ter-deploy sebagai P1 awal.
@@ -78,20 +78,20 @@ Pemilik adalah usulan awal dan dapat disesuaikan. Setiap commit sebaiknya memuat
 ## Fase 2: Fitur variabel utama (28–31 Des)
 
 ### Jenis Komponen dan Alokasi (AA)
-- [ ] **M** Pembatasan jenis komponen sesuai konfigurasi: FR-CMP-01
-- [ ] **M** Strategi alokasi manual: FR-ALC-01
-- [ ] **M** Strategi alokasi FEFO: FR-ALC-02
-- [ ] **M** Tes lintas konfigurasi (manual vs FEFO)
+- [x] **M** Pembatasan jenis komponen sesuai konfigurasi: FR-CMP-01
+- [x] **M** Strategi alokasi manual: FR-ALC-01
+- [x] **M** Strategi alokasi FEFO: FR-ALC-02
+- [ ] **M** Tes lintas konfigurasi (manual vs FEFO) — tes sudah ditulis di `server/src/modules/stock/agnia-flow.test.ts`, belum dijalankan karena PostgreSQL lokal tidak tersedia
 
 ### Pemantauan Suhu (RF)
-- [ ] **M** CRUD peralatan pendingin: FR-TMP-01
-- [ ] **M** Catat log suhu dan tandai penyimpangan: FR-TMP-02
-- [ ] **S** Penempatan komponen dan validasi rentang suhu: FR-TMP-03
-- [ ] **M** Layar peralatan dan grafik/tabel log suhu
+- [x] **M** CRUD peralatan pendingin: FR-TMP-01
+- [x] **M** Catat log suhu dan tandai penyimpangan: FR-TMP-02
+- [x] **S** Penempatan komponen dan validasi rentang suhu: FR-TMP-03
+- [x] **M** Layar peralatan dan grafik/tabel log suhu
 
 ### Kedaluwarsa (RF)
-- [ ] **M** Daftar komponen mendekati kedaluwarsa: FR-EXP-01
-- [ ] **S** Otomatis menandai KEDALUWARSA: FR-EXP-02
+- [x] **M** Daftar komponen mendekati kedaluwarsa: FR-EXP-01
+- [x] **S** Otomatis menandai KEDALUWARSA: FR-EXP-02
 
 ### Rilis P1
 - [ ] **M** (AG) Deploy **P1 BDRS Dasar** ke cloud dan uji akses publik
@@ -104,18 +104,18 @@ Pemilik adalah usulan awal dan dapat disesuaikan. Setiap commit sebaiknya memuat
 ## Fase 3: Alur donor sampai fraksionasi (1–3 Jan)
 
 ### Donor, lab, fraksionasi (AZ)
-- [ ] **M** Skema: Donor, DonationEvent, WholeBloodBag, LabTest
-- [ ] **M** CRUD pendonor: FR-DON-01
-- [ ] **M** Kegiatan donor + aturan interval minimal: FR-DON-02
-- [ ] **M** Kegiatan donor menghasilkan kantong: FR-DON-03
-- [ ] **S** Catat hasil uji saring: FR-LAB-01
-- [ ] **S** Status kelayakan kantong: FR-LAB-02
-- [ ] **S** Fraksionasi kantong LAYAK menjadi komponen + hitung masa simpan: FR-FRK-01
-- [ ] **M** Layar donor, kegiatan donor, uji lab, fraksionasi
+- [x] **M** Skema: Donor, DonationEvent, WholeBloodBag, LabTest
+- [x] **M** CRUD pendonor: FR-DON-01
+- [x] **M** Kegiatan donor + aturan interval minimal: FR-DON-02
+- [x] **M** Kegiatan donor menghasilkan kantong: FR-DON-03
+- [x] **S** Catat hasil uji saring: FR-LAB-01
+- [x] **S** Status kelayakan kantong: FR-LAB-02
+- [x] **S** Fraksionasi kantong LAYAK menjadi komponen + hitung masa simpan: FR-FRK-01
+- [x] **M** Layar donor, kegiatan donor, uji lab, fraksionasi
 
 ### Integrasi (AG, AA)
-- [ ] **M** Event `component.created`, `bag.tested` terhubung antar modul
-- [ ] **M** Tes lintas konfigurasi untuk P2
+- [x] **M** Event `component.created`, `bag.tested` terhubung antar modul
+- [ ] **M** Tes lintas konfigurasi untuk P2 - tes ditulis di `server/src/modules/donors/abduh-flow.test.ts`, belum dijalankan karena PostgreSQL lokal tidak tersedia
 
 ### Rilis P2
 - [ ] **M** (AG) Deploy **P2 UTD Menengah** ke cloud
@@ -128,9 +128,9 @@ Pemilik adalah usulan awal dan dapat disesuaikan. Setiap commit sebaiknya memuat
 ## Fase 4: Tambahan, pengujian, dan dokumen akhir (4–6 Jan)
 
 ### Fitur tambahan (jika waktu cukup)
-- [ ] **S** (RF) Peringatan excursion + karantina otomatis: FR-EXC-01
-- [ ] **S** (RF) Pengiriman ke RS: FR-DST-01, FR-DST-02
-- [ ] **C** (AZ) Ekspor CSV: FR-CSV-01
+- [x] **S** (RF) Peringatan excursion + karantina otomatis: FR-EXC-01
+- [x] **S** (RF) Pengiriman ke RS: FR-DST-01, FR-DST-02
+- [x] **C** (AZ) Ekspor CSV: FR-CSV-01
 - [ ] **C** (AG) Deploy **P3 UTD Lengkap**
 
 ### Pengujian
