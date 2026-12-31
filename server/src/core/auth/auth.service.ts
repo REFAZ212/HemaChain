@@ -35,7 +35,7 @@ export async function login(
       id: true,
       email: true,
       name: true,
-      roles: true,
+      userRoles: true,
       isActive: true,
       passwordHash: true,
     },
@@ -50,13 +50,16 @@ export async function login(
     throw new AppError(401, 'INVALID_CREDENTIALS', 'Email atau kata sandi salah');
   }
 
+  // Map userRoles to roles array for API compatibility
+  const roles = user.userRoles?.map(ur => ur.role) || [];
+
   return {
     token: signAuthToken(user.id, jwtSecret),
     user: {
       id: user.id,
       email: user.email,
       name: user.name,
-      roles: user.roles,
+      roles,
       isActive: user.isActive,
     },
   };

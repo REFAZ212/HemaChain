@@ -15,6 +15,7 @@ import { DataTable, type DataTableColumn } from '../components/ui/DataTable.js';
 import { Input } from '../components/ui/Input.js';
 import { Modal } from '../components/ui/Modal.js';
 import { Select } from '../components/ui/Select.js';
+import { ShipmentStatusPill } from '../components/ui/StatusPill.js';
 import {
   dateTimeLocalToIso,
   formatDate,
@@ -32,23 +33,6 @@ const SHIPMENT_STATUS_LABELS: Record<ShipmentStatus, string> = {
   RECEIVED: 'DITERIMA',
   CANCELLED: 'DIBATALKAN',
 };
-
-const SHIPMENT_STATUS_BADGE: Record<ShipmentStatus, string> = {
-  PREPARING: 'bg-slate-100 text-slate-700',
-  IN_TRANSIT: 'bg-blue-100 text-blue-800',
-  RECEIVED: 'bg-green-100 text-green-800',
-  CANCELLED: 'bg-red-100 text-red-800',
-};
-
-function ShipmentStatusBadge({ status }: { status: ShipmentStatus }) {
-  return (
-    <span
-      className={`inline-flex whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${SHIPMENT_STATUS_BADGE[status]}`}
-    >
-      {SHIPMENT_STATUS_LABELS[status]}
-    </span>
-  );
-}
 
 const createShipmentFormSchema = z.object({
   hospitalId: z.coerce.number().int().positive('Rumah sakit wajib dipilih'),
@@ -397,7 +381,7 @@ export function DeliveryPage() {
       key: 'status',
       header: 'Status',
       className: 'w-36',
-      render: (shipment) => <ShipmentStatusBadge status={shipment.status} />,
+      render: (shipment) => <ShipmentStatusPill status={shipment.status} />,
     },
     {
       key: 'temperature',

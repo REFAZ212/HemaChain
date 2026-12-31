@@ -5,6 +5,7 @@ import { BrowserRouter } from 'react-router';
 import { App } from './App.js';
 import { AuthProvider } from './auth/AuthContext.js';
 import { ConfigProvider } from './config/ConfigContext.js';
+import { ToastProvider } from './components/ui/Toast.js';
 import './index.css';
 
 const queryClient = new QueryClient({
@@ -25,11 +26,13 @@ createRoot(rootElement).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <AuthProvider>
-          <ConfigProvider>
-            <App />
-          </ConfigProvider>
-        </AuthProvider>
+        <ToastProvider>
+          <AuthProvider>
+            <ConfigProvider>
+              <App />
+            </ConfigProvider>
+          </AuthProvider>
+        </ToastProvider>
       </BrowserRouter>
     </QueryClientProvider>
   </StrictMode>,

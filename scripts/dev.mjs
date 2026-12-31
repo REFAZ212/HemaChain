@@ -3,8 +3,8 @@ import process from 'node:process';
 
 const npmCommand = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 const children = [
-  spawn(npmCommand, ['run', 'dev', '-w', 'server'], { stdio: 'inherit', env: process.env }),
-  spawn(npmCommand, ['run', 'dev', '-w', 'client'], { stdio: 'inherit', env: process.env }),
+  spawn(npmCommand, ['run', 'dev', '-w', 'server'], { stdio: 'inherit', env: process.env, shell: true }),
+  spawn(npmCommand, ['run', 'dev', '-w', 'client'], { stdio: 'inherit', env: process.env, shell: true }),
 ];
 
 let stopping = false;

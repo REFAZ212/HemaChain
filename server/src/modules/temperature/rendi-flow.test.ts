@@ -68,7 +68,7 @@ describeDb('FR-TMP / FR-EXC / FR-EXP / FR-DST alur rantai dingin dan distribusi'
     const passwordHash = await hashPassword(PASSWORD);
     const makeUser = async (email: string, roles: Role[]) =>
       prisma.user.create({
-        data: { email, name: email, passwordHash, roles, isActive: true },
+        data: { email, name: email, passwordHash, userRoles: { create: roles.map((role) => ({ role })) }, isActive: true },
       });
     const admin = await makeUser('rendi.admin@uji.test', ['ADMIN']);
     const stock = await makeUser('rendi.stok@uji.test', ['STOCK_OFFICER']);

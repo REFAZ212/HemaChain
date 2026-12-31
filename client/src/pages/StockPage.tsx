@@ -25,6 +25,7 @@ import { DataTable, type DataTableColumn } from '../components/ui/DataTable.js';
 import { Input } from '../components/ui/Input.js';
 import { Modal } from '../components/ui/Modal.js';
 import { Select } from '../components/ui/Select.js';
+import { ComponentStatusPill } from '../components/ui/StatusPill.js';
 import {
   BLOOD_GROUPS,
   COMPONENT_STATUSES,
@@ -34,25 +35,6 @@ import {
   RHESUS_VALUES,
 } from '../lib/domain-labels.js';
 import { dateInputToIso, formatDate, formatDateTime, formatVolume } from '../lib/format.js';
-
-const STATUS_BADGE: Record<ComponentStatus, string> = {
-  AVAILABLE: 'bg-green-100 text-green-800',
-  QUARANTINED: 'bg-amber-100 text-amber-800',
-  ALLOCATED: 'bg-blue-100 text-blue-800',
-  DISTRIBUTED: 'bg-purple-100 text-purple-800',
-  EXPIRED: 'bg-red-100 text-red-800',
-  DISCARDED: 'bg-slate-200 text-slate-700',
-};
-
-function StatusBadge({ status }: { status: ComponentStatus }) {
-  return (
-    <span
-      className={`inline-flex whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_BADGE[status]}`}
-    >
-      {COMPONENT_STATUS_LABELS[status]}
-    </span>
-  );
-}
 
 const componentFormSchema = z
   .object({
@@ -429,7 +411,7 @@ function ComponentDetailModal({
             </p>
             <p>
               <span className="text-slate-500">Status:</span>{' '}
-              <StatusBadge status={component.status} />
+              <ComponentStatusPill status={component.status} />
             </p>
             <p>
               <span className="text-slate-500">Jenis:</span> {component.type}
@@ -485,7 +467,7 @@ function ComponentDetailModal({
                 {component.statusLogs.map((log) => (
                   <li key={log.id} className="rounded-md border border-slate-200 p-2 text-sm">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <StatusBadge status={log.status} />
+                      <ComponentStatusPill status={log.status} />
                       <span className="text-xs text-slate-500">{formatDateTime(log.changedAt)}</span>
                     </div>
                     <p className="mt-1 text-xs text-slate-600">
@@ -583,7 +565,7 @@ export function StockPage() {
       key: 'status',
       header: 'Status',
       className: 'w-32',
-      render: (component) => <StatusBadge status={component.status} />,
+      render: (component) => <ComponentStatusPill status={component.status} />,
     },
     {
       key: 'actions',

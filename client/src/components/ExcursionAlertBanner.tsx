@@ -4,6 +4,7 @@ import { fetchExcursions } from '../api/excursion.js';
 import { useAuth } from '../auth/AuthContext.js';
 import { useConfig } from '../config/ConfigContext.js';
 import { canAccessFeature, isFeatureActive } from '../lib/feature-gating.js';
+import { Icon } from './ui/icons.js';
 
 export function ExcursionAlertBanner() {
   const { config } = useConfig();
@@ -24,15 +25,18 @@ export function ExcursionAlertBanner() {
   if (!enabled || !query.data || query.data.length === 0) return null;
 
   return (
-    <div role="status" className="border-t border-amber-200 bg-amber-50">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-sm text-amber-900">
-        <p>
-          Ada {query.data.length} penyimpangan suhu tercatat. Komponen terdampak telah
-          dikarantina otomatis.
+    <div role="status" className="rounded-card border border-danger-200 bg-danger-50 px-4 py-3 text-sm text-danger-800">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="flex items-start gap-2 font-medium">
+          <Icon name="alert-triangle" size={18} className="mt-0.5 shrink-0 text-danger-700" />
+          <span>
+            Ada {query.data.length} penyimpangan suhu tercatat. Komponen terdampak telah
+            dikarantina otomatis.
+          </span>
         </p>
         <Link
           to="/fitur/excursionAlert"
-          className="font-semibold text-amber-900 underline decoration-amber-700 underline-offset-2"
+          className="font-semibold text-danger-800 underline decoration-danger-700 underline-offset-2"
         >
           Lihat peringatan
         </Link>

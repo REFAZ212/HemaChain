@@ -1,7 +1,9 @@
+import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router';
 import { AppLayout } from './components/layout/AppLayout.js';
 import { RequireFeature } from './components/RequireFeature.js';
 import { RequireAdmin, RequireAuth, RequireRoles } from './components/RequireAuth.js';
+import { AboutProductPage } from './pages/AboutProductPage.js';
 import { AllocationPage } from './pages/AllocationPage.js';
 import { DeliveryPage } from './pages/DeliveryPage.js';
 import { DonorsPage } from './pages/DonorsPage.js';
@@ -20,13 +22,33 @@ import { StockPage } from './pages/StockPage.js';
 import { TemperaturePage } from './pages/TemperaturePage.js';
 import { UsersPage } from './pages/UsersPage.js';
 
+const DevComponentsPage = import.meta.env.DEV
+  ? lazy(async () => {
+      const module = await import('./pages/dev/ComponentsPage.js');
+      return { default: module.ComponentsPage };
+    })
+  : null;
+
 export function App() {
   return (
     <Routes>
+      {DevComponentsPage ? (
+        <Route
+          path="/dev/komponen"
+          element={
+            <Suspense
+              fallback={<p className="p-6 text-sm text-ink-muted">Memuat galeri komponen...</p>}
+            >
+              <DevComponentsPage />
+            </Suspense>
+          }
+        />
+      ) : null}
       <Route path="/login" element={<LoginPage />} />
       <Route element={<RequireAuth />}>
         <Route element={<AppLayout />}>
           <Route index element={<HomePage />} />
+          <Route path="tentang" element={<AboutProductPage />} />
           <Route
             path="stok"
             element={

@@ -3,6 +3,7 @@ import { errorMessage } from '../api/client.js';
 import { fetchExcursions } from '../api/excursion.js';
 import { Button } from '../components/ui/Button.js';
 import { ComponentStatusBadge } from '../components/ui/ComponentStatusBadge.js';
+import { TemperatureStatusPill } from '../components/ui/StatusPill.js';
 import { formatDateTime, formatTemperature, formatVolume } from '../lib/format.js';
 
 export function ExcursionPage() {
@@ -53,9 +54,7 @@ export function ExcursionPage() {
                     {formatTemperature(excursion.equipment.maxTemperature)}
                   </p>
                 </div>
-                <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-800">
-                  PENYIMPANGAN
-                </span>
+                <TemperatureStatusPill isExcursion />
               </div>
 
               <div className="mt-3 grid gap-2 text-sm sm:grid-cols-3">

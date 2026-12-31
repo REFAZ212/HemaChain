@@ -105,8 +105,8 @@ export async function listDonors(
     ...(filter.search
       ? {
           OR: [
-            { code: { contains: filter.search, mode: 'insensitive' } },
-            { fullName: { contains: filter.search, mode: 'insensitive' } },
+            { code: { contains: filter.search } },
+            { fullName: { contains: filter.search } },
           ],
         }
       : {}),

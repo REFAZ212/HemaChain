@@ -14,7 +14,7 @@ const mockPrisma = {
       id: 1,
       email: 'admin@hemachain.test',
       name: 'Admin Demo',
-      roles: ['ADMIN'],
+      userRoles: [{ role: 'ADMIN' }],
       isActive: true,
     }),
   },

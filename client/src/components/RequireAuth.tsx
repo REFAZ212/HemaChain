@@ -15,7 +15,7 @@ export function RequireAuth() {
   }
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center p-6 text-sm text-slate-600">
+      <div className="flex min-h-screen items-center justify-center p-6 text-sm text-ink-muted">
         Memuat konfigurasi produk...
       </div>
     );
@@ -23,11 +23,11 @@ export function RequireAuth() {
   if (error || !config) {
     return (
       <div className="flex min-h-screen items-center justify-center p-6">
-        <div className="w-full max-w-md rounded-lg border border-red-200 bg-white p-5 shadow-sm">
-          <h1 className="text-base font-semibold text-slate-900">
+        <div className="w-full max-w-md rounded-card border border-danger-200 bg-surface p-5 shadow-card">
+          <h1 className="text-base font-semibold text-ink">
             Konfigurasi tidak dapat dimuat
           </h1>
-          <p className="mt-2 text-sm text-slate-600">{errorMessage(error)}</p>
+          <p className="mt-2 text-sm text-danger-700">{errorMessage(error)}</p>
           <Button className="mt-4" onClick={refetch}>
             Coba lagi
           </Button>

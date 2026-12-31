@@ -5,13 +5,8 @@ import type { ExpiringComponentRecord } from '../api/types.js';
 import { Button } from '../components/ui/Button.js';
 import { ComponentStatusBadge } from '../components/ui/ComponentStatusBadge.js';
 import { DataTable, type DataTableColumn } from '../components/ui/DataTable.js';
+import { ExpiryPill } from '../components/ui/StatusPill.js';
 import { formatDate, formatDateTime, formatVolume } from '../lib/format.js';
-
-function expiryHint(days: number): string {
-  if (days < 0) return `Lewat ${Math.abs(days)} hari`;
-  if (days === 0) return 'Hari ini';
-  return `${days} hari lagi`;
-}
 
 export function ExpiryPage() {
   const query = useQuery({ queryKey: ['expiring-components'], queryFn: fetchExpiringComponents });
@@ -37,14 +32,13 @@ export function ExpiryPage() {
       className: 'w-40',
       render: (component) => (
         <div>
-          <p className="font-medium text-slate-900">{formatDate(component.expiresAt)}</p>
-          <p
-            className={`mt-0.5 text-xs font-medium ${
-              component.daysUntilExpiry <= 0 ? 'text-red-700' : 'text-amber-700'
-            }`}
-          >
-            {expiryHint(component.daysUntilExpiry)}
-          </p>
+          <p className="font-medium text-ink">{formatDate(component.expiresAt)}</p>
+          <div className="mt-1">
+            <ExpiryPill
+              daysUntilExpiry={component.daysUntilExpiry}
+              warningDays={query.data?.warningDays ?? 7}
+            />
+          </div>
         </div>
       ),
     },

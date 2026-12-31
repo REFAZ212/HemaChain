@@ -22,12 +22,12 @@ export function createAuthGuards(prisma: PrismaClient, jwtSecret: string) {
       const userId = verifyAuthToken(token, jwtSecret);
       const user = await prisma.user.findUnique({
         where: { id: userId },
-        select: { id: true, email: true, name: true, roles: true, isActive: true },
+        select: { id: true, email: true, name: true, userRoles: true, isActive: true },
       });
       if (!user || !user.isActive) {
         throw new AppError(401, 'UNAUTHENTICATED', 'Sesi tidak valid atau pengguna nonaktif');
       }
-      req.user = { id: user.id, email: user.email, name: user.name, roles: user.roles };
+      req.user = { id: user.id, email: user.email, name: user.name, roles: user.userRoles.map(ur => ur.role) };
       next();
     } catch (error) {
       next(error);

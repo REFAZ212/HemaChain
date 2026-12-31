@@ -8,11 +8,47 @@ export const userPublicSelect = {
   id: true,
   email: true,
   name: true,
-  roles: true,
+  userRoles: true,
   isActive: true,
   createdAt: true,
   updatedAt: true,
 } satisfies Prisma.UserSelect;
+
+type UserWithRoles = Prisma.UserGetPayload<{ select: typeof userPublicSelect }>;
+
+const ROLE_ORDER: readonly Role[] = [
+  'ADMIN',
+  'STOCK_OFFICER',
+  'HOSPITAL_STAFF',
+  'DONOR_OFFICER',
+  'LAB_OFFICER',
+];
+
+export interface PublicUser {
+  id: number;
+  email: string;
+  name: string;
+  roles: Role[];
+  isActive: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export function serializeUser(user: UserWithRoles): PublicUser {
+  const roles = user.userRoles
+    .map((userRole) => userRole.role)
+    .sort((left, right) => ROLE_ORDER.indexOf(left) - ROLE_ORDER.indexOf(right));
+
+  return {
+    id: user.id,
+    email: user.email,
+    name: user.name,
+    roles,
+    isActive: user.isActive,
+    createdAt: user.createdAt,
+    updatedAt: user.updatedAt,
+  };
+}
 
 function assertRolesAllowed(allowedRoles: Role[], roles: Role[]): void {
   const unavailable = roles.find((role) => !allowedRoles.includes(role));
@@ -39,36 +75,43 @@ export async function listUsers(
       take: filters.pageSize,
     }),
   ]);
-  return { data: users, page: filters.page, pageSize: filters.pageSize, total };
+  return {
+    data: users.map(serializeUser),
+    page: filters.page,
+    pageSize: filters.pageSize,
+    total,
+  };
 }
 
 export async function createUser(ctx: AppContext, input: CreateUserInput) {
   assertRolesAllowed(ctx.allowedRoles, input.roles);
   const passwordHash = await hashPassword(input.password);
-  return ctx.prisma.user.create({
+  const user = await ctx.prisma.user.create({
     data: {
       email: input.email,
       name: input.name,
       passwordHash,
-      roles: input.roles,
+      userRoles: { create: (input.roles || []).map((r) => ({ role: r })) },
       isActive: input.isActive ?? true,
       facilityId: null,
     },
     select: userPublicSelect,
   });
+  return serializeUser(user);
 }
 
 export async function updateUser(ctx: AppContext, userId: number, input: UpdateUserInput) {
   if (input.roles) {
     assertRolesAllowed(ctx.allowedRoles, input.roles);
   }
-  return ctx.prisma.user.update({
+  const user = await ctx.prisma.user.update({
     where: { id: userId },
     data: {
       name: input.name,
-      roles: input.roles,
+      userRoles: { create: (input.roles || []).map((r) => ({ role: r })) },
       isActive: input.isActive,
     },
     select: userPublicSelect,
   });
+  return serializeUser(user);
 }

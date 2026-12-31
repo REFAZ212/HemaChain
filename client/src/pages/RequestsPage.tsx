@@ -25,6 +25,7 @@ import { Button } from '../components/ui/Button.js';
 import { Input } from '../components/ui/Input.js';
 import { Modal } from '../components/ui/Modal.js';
 import { Select } from '../components/ui/Select.js';
+import { RequestStatusPill, UrgencyPill } from '../components/ui/StatusPill.js';
 import {
   BLOOD_GROUPS,
   REQUEST_STATUSES,
@@ -34,23 +35,6 @@ import {
   URGENCY_LABELS,
 } from '../lib/domain-labels.js';
 import { formatDateTime } from '../lib/format.js';
-
-const REQUEST_STATUS_BADGE: Record<RequestStatus, string> = {
-  NEW: 'bg-blue-100 text-blue-800',
-  PARTIALLY_FULFILLED: 'bg-amber-100 text-amber-800',
-  FULFILLED: 'bg-green-100 text-green-800',
-  CANCELLED: 'bg-slate-200 text-slate-700',
-};
-
-function RequestStatusBadge({ status }: { status: RequestStatus }) {
-  return (
-    <span
-      className={`inline-flex whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${REQUEST_STATUS_BADGE[status]}`}
-    >
-      {REQUEST_STATUS_LABELS[status]}
-    </span>
-  );
-}
 
 const requestLineSchema = z.object({
   componentType: z.enum(['PRBC', 'TC', 'FFP']),
@@ -483,10 +467,8 @@ export function RequestsPage() {
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <h2 className="text-base font-semibold text-slate-900">{request.code}</h2>
-                    <RequestStatusBadge status={request.status} />
-                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
-                      {URGENCY_LABELS[request.urgency]}
-                    </span>
+                    <RequestStatusPill status={request.status} />
+                    <UrgencyPill urgency={request.urgency} />
                   </div>
                   <p className="mt-1 text-sm text-slate-600">
                     {request.hospital.name} - pemohon {request.requestedBy.name}

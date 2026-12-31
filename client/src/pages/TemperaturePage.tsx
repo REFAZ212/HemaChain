@@ -24,6 +24,7 @@ import { DataTable, type DataTableColumn } from '../components/ui/DataTable.js';
 import { Input } from '../components/ui/Input.js';
 import { Modal } from '../components/ui/Modal.js';
 import { Select } from '../components/ui/Select.js';
+import { TemperatureStatusPill } from '../components/ui/StatusPill.js';
 import {
   dateTimeLocalToIso,
   formatDateTime,
@@ -343,15 +344,7 @@ function TemperatureLogForm({
                     <span className="font-semibold text-slate-900">
                       {formatTemperature(log.temperature)}
                     </span>
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-xs font-medium ${
-                        log.isExcursion
-                          ? 'bg-red-100 text-red-800'
-                          : 'bg-green-100 text-green-800'
-                      }`}
-                    >
-                      {log.isExcursion ? 'PENYIMPANGAN' : 'NORMAL'}
-                    </span>
+                    <TemperatureStatusPill isExcursion={log.isExcursion} />
                   </div>
                   <p className="mt-1 text-xs text-slate-500">
                     {formatDateTime(log.recordedAt)}
@@ -600,12 +593,8 @@ export function TemperaturePage() {
         return (
           <div>
             <p className="font-medium text-slate-900">{formatTemperature(lastLog.temperature)}</p>
-            <span
-              className={`mt-1 inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${
-                lastLog.isExcursion ? 'bg-red-100 text-red-800' : 'bg-green-100 text-green-800'
-              }`}
-            >
-              {lastLog.isExcursion ? 'PENYIMPANGAN' : 'NORMAL'}
+            <span className="mt-1 inline-flex">
+              <TemperatureStatusPill isExcursion={lastLog.isExcursion} />
             </span>
             <p className="mt-1 text-xs text-slate-500">{formatDateTime(lastLog.recordedAt)}</p>
           </div>

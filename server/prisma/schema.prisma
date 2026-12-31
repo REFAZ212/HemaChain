@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
@@ -87,35 +87,44 @@ model Facility {
 }
 
 model User {
-  id             Int                 @id @default(autoincrement())
-  email          String              @unique
+  id             Int                  @id @default(autoincrement())
+  email          String               @unique
   name           String
   passwordHash   String
-  roles          Role[]
-  isActive       Boolean             @default(true)
+  isActive       Boolean              @default(true)
   facilityId     Int?
-  facility       Facility?           @relation(fields: [facilityId], references: [id], onDelete: SetNull)
-  createdAt      DateTime            @default(now())
-  updatedAt      DateTime            @updatedAt
+  facility       Facility?            @relation(fields: [facilityId], references: [id], onDelete: SetNull)
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
   statusLogs     ComponentStatusLog[] @relation("StatusChangedBy")
-  requests       BloodRequest[]      @relation("RequestCreatedBy")
-  donations      DonationEvent[]     @relation("DonationRecordedBy")
-  labTests       LabTest[]           @relation("LabTestBy")
-  shipmentsSent  Shipment[]          @relation("ShipmentCreatedBy")
-  shipmentsGot   Shipment[]          @relation("ShipmentReceivedBy")
-  temperatureLog TemperatureLog[]    @relation("TemperatureLoggedBy")
+  requests       BloodRequest[]       @relation("RequestCreatedBy")
+  donations      DonationEvent[]      @relation("DonationRecordedBy")
+  labTests       LabTest[]            @relation("LabTestBy")
+  shipmentsSent  Shipment[]           @relation("ShipmentCreatedBy")
+  shipmentsGot   Shipment[]           @relation("ShipmentReceivedBy")
+  temperatureLog TemperatureLog[]     @relation("TemperatureLoggedBy")
+  userRoles      UserRole[]
 
   @@map("users")
 }
 
+model UserRole {
+  userId Int
+  role   Role
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, role])
+  @@map("user_roles")
+}
+
 model Hospital {
-  id        Int           @id @default(autoincrement())
+  id        Int            @id @default(autoincrement())
   name      String
-  code      String?       @unique
+  code      String?        @unique
   address   String?
   phone     String?
-  createdAt DateTime      @default(now())
-  updatedAt DateTime      @updatedAt
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
   requests  BloodRequest[]
   shipments Shipment[]
 
@@ -174,38 +183,38 @@ model Donor {
 }
 
 model DonationEvent {
-  id             Int            @id @default(autoincrement())
-  donorId        Int
-  donor          Donor          @relation(fields: [donorId], references: [id], onDelete: Restrict)
-  eventDate      DateTime
-  hemoglobin     Float
-  systolic       Int?
-  diastolic      Int?
-  volume         Int
-  isAccepted     Boolean        @default(true)
-  rejectionNote  String?
-  recordedById   Int?
-  recordedBy     User?          @relation("DonationRecordedBy", fields: [recordedById], references: [id], onDelete: SetNull)
-  createdAt      DateTime       @default(now())
-  wholeBloodBag  WholeBloodBag?
+  id            Int            @id @default(autoincrement())
+  donorId       Int
+  donor         Donor          @relation(fields: [donorId], references: [id], onDelete: Restrict)
+  eventDate     DateTime
+  hemoglobin    Float
+  systolic      Int?
+  diastolic     Int?
+  volume        Int
+  isAccepted    Boolean        @default(true)
+  rejectionNote String?
+  recordedById  Int?
+  recordedBy    User?          @relation("DonationRecordedBy", fields: [recordedById], references: [id], onDelete: SetNull)
+  createdAt     DateTime       @default(now())
+  wholeBloodBag WholeBloodBag?
 
   @@index([donorId, eventDate])
   @@map("donation_events")
 }
 
 model WholeBloodBag {
-  id              Int             @id @default(autoincrement())
-  code            String          @unique
-  donationEventId Int             @unique
-  donationEvent   DonationEvent   @relation(fields: [donationEventId], references: [id], onDelete: Restrict)
+  id              Int              @id @default(autoincrement())
+  code            String           @unique
+  donationEventId Int              @unique
+  donationEvent   DonationEvent    @relation(fields: [donationEventId], references: [id], onDelete: Restrict)
   bloodGroup      BloodGroup
   rhesus          Rhesus
   volume          Int
   collectedAt     DateTime
   expiresAt       DateTime?
-  eligibility     BagEligibility  @default(PENDING)
-  createdAt       DateTime        @default(now())
-  updatedAt       DateTime        @updatedAt
+  eligibility     BagEligibility   @default(PENDING)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
   labTests        LabTest[]
   components      BloodComponent[]
 
@@ -213,26 +222,26 @@ model WholeBloodBag {
 }
 
 model LabTest {
-  id                 Int           @id @default(autoincrement())
-  bagId              Int
-  bag                WholeBloodBag @relation(fields: [bagId], references: [id], onDelete: Cascade)
-  testName           String
-  result             String
+  id                  Int           @id @default(autoincrement())
+  bagId               Int
+  bag                 WholeBloodBag @relation(fields: [bagId], references: [id], onDelete: Cascade)
+  testName            String
+  result              String
   confirmedBloodGroup BloodGroup?
-  confirmedRhesus    Rhesus?
-  testedAt           DateTime
-  testedById         Int?
-  testedBy           User?         @relation("LabTestBy", fields: [testedById], references: [id], onDelete: SetNull)
-  note               String?
-  createdAt          DateTime      @default(now())
+  confirmedRhesus     Rhesus?
+  testedAt            DateTime
+  testedById          Int?
+  testedBy            User?         @relation("LabTestBy", fields: [testedById], references: [id], onDelete: SetNull)
+  note                String?
+  createdAt           DateTime      @default(now())
 
   @@index([bagId])
   @@map("lab_tests")
 }
 
 model BloodComponent {
-  id             Int                 @id @default(autoincrement())
-  code           String              @unique
+  id             Int                  @id @default(autoincrement())
+  code           String               @unique
   type           ComponentType
   bloodGroup     BloodGroup
   rhesus         Rhesus
@@ -240,17 +249,17 @@ model BloodComponent {
   productionDate DateTime
   expiresAt      DateTime
   source         String
-  status         ComponentStatus     @default(AVAILABLE)
+  status         ComponentStatus      @default(AVAILABLE)
   bagId          Int?
-  bag            WholeBloodBag?     @relation(fields: [bagId], references: [id], onDelete: SetNull)
+  bag            WholeBloodBag?       @relation(fields: [bagId], references: [id], onDelete: SetNull)
   equipmentId    Int?
-  equipment      CoolingEquipment?   @relation(fields: [equipmentId], references: [id], onDelete: SetNull)
+  equipment      CoolingEquipment?    @relation(fields: [equipmentId], references: [id], onDelete: SetNull)
   requestLineId  Int?
-  requestLine    BloodRequestLine?   @relation(fields: [requestLineId], references: [id], onDelete: SetNull)
+  requestLine    BloodRequestLine?    @relation(fields: [requestLineId], references: [id], onDelete: SetNull)
   discardedAt    DateTime?
   discardReason  String?
-  createdAt      DateTime            @default(now())
-  updatedAt      DateTime            @updatedAt
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
   statusLogs     ComponentStatusLog[]
   shipmentItems  ShipmentItem[]
 
@@ -261,14 +270,14 @@ model BloodComponent {
 }
 
 model ComponentStatusLog {
-  id          Int            @id @default(autoincrement())
+  id          Int             @id @default(autoincrement())
   componentId Int
-  component   BloodComponent @relation(fields: [componentId], references: [id], onDelete: Cascade)
+  component   BloodComponent  @relation(fields: [componentId], references: [id], onDelete: Cascade)
   status      ComponentStatus
   reason      String?
   changedById Int?
-  changedBy   User?          @relation("StatusChangedBy", fields: [changedById], references: [id], onDelete: SetNull)
-  changedAt   DateTime       @default(now())
+  changedBy   User?           @relation("StatusChangedBy", fields: [changedById], references: [id], onDelete: SetNull)
+  changedAt   DateTime        @default(now())
 
   @@index([componentId, changedAt])
   @@map("component_status_logs")
@@ -294,40 +303,40 @@ model BloodRequest {
 }
 
 model BloodRequestLine {
-  id                Int             @id @default(autoincrement())
+  id                Int              @id @default(autoincrement())
   requestId         Int
-  request           BloodRequest    @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  request           BloodRequest     @relation(fields: [requestId], references: [id], onDelete: Cascade)
   componentType     ComponentType
   bloodGroup        BloodGroup
   rhesus            Rhesus
   quantity          Int
-  fulfilledQuantity Int             @default(0)
+  fulfilledQuantity Int              @default(0)
   components        BloodComponent[]
 
   @@map("blood_request_lines")
 }
 
 model Shipment {
-  id            Int                @id @default(autoincrement())
-  code          String             @unique
+  id            Int               @id @default(autoincrement())
+  code          String            @unique
   hospitalId    Int
-  hospital      Hospital           @relation(fields: [hospitalId], references: [id], onDelete: Restrict)
+  hospital      Hospital          @relation(fields: [hospitalId], references: [id], onDelete: Restrict)
   requestId     Int?
-  request       BloodRequest?      @relation(fields: [requestId], references: [id], onDelete: SetNull)
+  request       BloodRequest?     @relation(fields: [requestId], references: [id], onDelete: SetNull)
   coolBoxId     Int?
-  coolBox       CoolingEquipment?  @relation("ShipmentCoolBox", fields: [coolBoxId], references: [id], onDelete: SetNull)
-  status        ShipmentStatus     @default(PREPARING)
+  coolBox       CoolingEquipment? @relation("ShipmentCoolBox", fields: [coolBoxId], references: [id], onDelete: SetNull)
+  status        ShipmentStatus    @default(PREPARING)
   departedAt    DateTime?
   arrivedAt     DateTime?
   departureTemp Float?
   arrivalTemp   Float?
   createdById   Int?
-  createdBy     User?              @relation("ShipmentCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  createdBy     User?             @relation("ShipmentCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
   receivedById  Int?
-  receivedBy    User?              @relation("ShipmentReceivedBy", fields: [receivedById], references: [id], onDelete: SetNull)
+  receivedBy    User?             @relation("ShipmentReceivedBy", fields: [receivedById], references: [id], onDelete: SetNull)
   receivedAt    DateTime?
-  createdAt     DateTime           @default(now())
-  updatedAt     DateTime           @updatedAt
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
   items         ShipmentItem[]
 
   @@index([hospitalId, status])

@@ -53,7 +53,7 @@ describeDb('FR-STK / FR-CMP / FR-REQ / FR-ALC / FR-RPT alur stok dan permintaan'
     const passwordHash = await hashPassword(PASSWORD);
     const makeUser = async (email: string, roles: Role[]) =>
       prisma.user.create({
-        data: { email, name: email, passwordHash, roles, isActive: true },
+        data: { email, name: email, passwordHash, userRoles: { create: roles.map((role) => ({ role })) }, isActive: true },
       });
     const admin = await makeUser('agnia.admin@uji.test', ['ADMIN']);
     const stock = await makeUser('agnia.stok@uji.test', ['STOCK_OFFICER']);

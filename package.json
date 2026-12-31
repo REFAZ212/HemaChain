@@ -23,7 +23,8 @@
     "typecheck": "npm run typecheck -w server && npm run typecheck -w client",
     "test": "npm run test -w server && npm run test -w client",
     "db:generate": "prisma generate --schema server/prisma/schema.prisma",
-    "db:migrate": "prisma migrate deploy --schema server/prisma/schema.prisma",
+    "db:migrate": "prisma migrate dev --schema server/prisma/schema.prisma",
+    "db:migrate:prod": "prisma migrate deploy --schema server/prisma/schema.prisma",
     "db:migrate:dev": "prisma migrate dev --schema server/prisma/schema.prisma",
     "db:seed": "npm run db:seed -w server"
   },

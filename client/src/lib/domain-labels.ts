@@ -4,8 +4,18 @@ import type {
   ComponentType,
   DiscardReason,
   RequestStatus,
+  Role,
+  ShipmentStatus,
   Urgency,
 } from '../api/types.js';
+
+export const ROLE_LABELS: Record<Role, string> = {
+  ADMIN: 'Admin',
+  STOCK_OFFICER: 'Petugas Stok',
+  HOSPITAL_STAFF: 'Staf RS',
+  DONOR_OFFICER: 'Petugas Donor',
+  LAB_OFFICER: 'Petugas Lab',
+};
 
 export const COMPONENT_TYPE_LABELS: Record<ComponentType, string> = {
   PRBC: 'PRBC',
@@ -68,8 +78,15 @@ export const BAG_ELIGIBILITY_LABELS: Record<BagEligibility, string> = {
   NOT_ELIGIBLE: 'TIDAK LAYAK',
 };
 
+export const SHIPMENT_STATUS_LABELS: Record<ShipmentStatus, string> = {
+  PREPARING: 'DISIAPKAN',
+  IN_TRANSIT: 'DALAM PERJALANAN',
+  RECEIVED: 'DITERIMA',
+  CANCELLED: 'DIBATALKAN',
+};
+
 export const BAG_ELIGIBILITY_BADGE: Record<BagEligibility, string> = {
-  PENDING: 'bg-amber-100 text-amber-800',
-  ELIGIBLE: 'bg-green-100 text-green-800',
-  NOT_ELIGIBLE: 'bg-red-100 text-red-800',
+  PENDING: 'border-warning-200 bg-warning-50 text-warning-800',
+  ELIGIBLE: 'border-success-200 bg-success-50 text-success-800',
+  NOT_ELIGIBLE: 'border-danger-200 bg-danger-50 text-danger-800',
 };

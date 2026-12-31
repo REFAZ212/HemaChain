@@ -77,7 +77,7 @@ Semua tipe ada di path berikut; impor dengan ekstensi `.js` seperti konvensi ser
 - Nama tes memuat ID kebutuhan, mis. `it('FR-CFG-01 ...')`.
 - Tes unit konfigurasi/registry/auth password-token berjalan tanpa DB. Tes integrasi DB di `server/src/modules/users/users.test.ts` hanya berjalan bila `RUN_DB_TESTS=true` dan `DATABASE_URL` tersedia.
 - Tes berbasis DB memakai `hemachain_test`, bukan `hemachain_dev`.
-- Sebelum menyatakan selesai, jalankan: `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`. Jika lingkungan tidak memungkinkan (mis. PostgreSQL tidak tersedia), laporkan yang belum teruji dan alasannya.
+- Sebelum menyatakan selesai, jalankan: `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`. Jika lingkungan tidak memungkinkan (mis. MySQL tidak tersedia), laporkan yang belum teruji dan alasannya.
 - Jangan mengabaikan CI merah. Jangan menjalankan perintah destruktif (hapus DB, `git push --force`, hapus folder) tanpa konfirmasi manusia. Jangan menyentuh `.env` atau mengomit rahasia.
 
 ## Git dan penutup

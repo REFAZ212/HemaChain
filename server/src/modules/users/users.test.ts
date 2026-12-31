@@ -23,23 +23,24 @@ describeDb('FR-USR-01 sampai FR-USR-03 autentikasi dan pengguna (basis data)', (
   beforeAll(async () => {
     await prisma.user.deleteMany({ where: { email: { in: TEST_EMAILS } } });
     const passwordHash = await hashPassword('Demo12345!');
-    await prisma.user.createMany({
-      data: [
-        {
-          email: 'admin.uji@uji.test',
-          name: 'Admin Uji',
-          passwordHash,
-          roles: ['ADMIN'],
-          isActive: true,
-        },
-        {
-          email: 'stok.uji@uji.test',
-          name: 'Stok Uji',
-          passwordHash,
-          roles: ['STOCK_OFFICER'],
-          isActive: true,
-        },
-      ],
+    // Create users one by one because createMany does not support nested userRoles
+    await prisma.user.create({
+      data: {
+        email: 'admin.uji@uji.test',
+        name: 'Admin Uji',
+        passwordHash,
+        userRoles: { create: [{ role: 'ADMIN' }] },
+        isActive: true,
+      },
+    });
+    await prisma.user.create({
+      data: {
+        email: 'stok.uji@uji.test',
+        name: 'Stok Uji',
+        passwordHash,
+        userRoles: { create: [{ role: 'STOCK_OFFICER' }] },
+        isActive: true,
+      },
     });
   });
 
