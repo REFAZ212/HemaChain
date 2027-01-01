@@ -32,9 +32,9 @@ Pemilik adalah usulan awal dan dapat disesuaikan. Setiap commit sebaiknya memuat
 - [x] (semua) Deskripsi Tugas 2 dan contoh template SRS dibaca
 - [x] (semua) Draf PRD, arsitektur, TODO, rencana pengembangan
 - [ ] **M** (semua) Tinjau dan sepakati model fitur final (20 fitur, 5 batasan, 3 produk)
-- [ ] **M** (AZ) Kerangka `docs/SRS.md` mengikuti template contoh
+- [x] **M** (AZ) Kerangka `docs/SRS.md` mengikuti template contoh (perlu validasi dengan template resmi Tugas 2 bila tersedia)
 - [ ] **M** (semua) Buat folder `docs/penggunaan-ai/` dan mulai mencatat prompt sejak hari pertama
-- [ ] **S** (AZ) Verifikasi nilai domain: masa simpan, rentang suhu, interval donor, istilah UTD/BDRS (WHO dan regulasi Indonesia)
+- [x] **S** (AZ) Verifikasi nilai domain awal: masa simpan, rentang suhu, interval donor, istilah UTD/BDRS (WHO/PMK/PP/sumber sekunder) didokumentasikan di `docs/verifikasi-nilai-domain.md`; masih perlu keputusan final tim untuk interval donor 60 hari vs 12 minggu dan rentang/masa simpan FFP
 
 ---
 
@@ -140,9 +140,9 @@ Pemilik adalah usulan awal dan dapat disesuaikan. Setiap commit sebaiknya memuat
 - [ ] **S** Uji beban sederhana: NFR-01
 
 ### Dokumen
-- [ ] **M** (AZ) `docs/SRS.md` lengkap: domain, model fitur, FR, NFR, antarmuka, matriks keterlacakan, rencana
-- [ ] **M** (AZ) Buat dan simpan **`docs/SRS.pdf`**; pastikan tanpa baris Petunjuk dan tanpa teks `[kurung siku]`
-- [ ] **M** (AZ) Perbarui diagram domain (hasil Tugas 1 + perubahan) dan catat perubahannya di SRS
+- [x] **M** (AZ) `docs/SRS.md` lengkap: domain, model fitur, FR, NFR, antarmuka, matriks keterlacakan, rencana (draf, perlu review tim)
+- [x] **M** (AZ) Buat dan simpan **`docs/SRS.pdf`**; pastikan tanpa baris Petunjuk dan tanpa teks `[kurung siku]`
+- [x] **M** (AZ) Perbarui diagram domain (hasil Tugas 1 + perubahan) dan catat perubahannya di SRS
 - [ ] **M** (AG) Final `docs/arsitektur/` sesuai kenyataan implementasi
 - [ ] **M** (RF) `docs/api/` dokumentasi endpoint
 - [ ] **M** (semua) `docs/planning/` berisi iterasi, pembagian tugas, dan progres sebenarnya
